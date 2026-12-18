@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SL Learning Studio creates playful, printable educational resources for parents and children in Grades R–3.">
+  <title>SL Learning Studio | Growing brighter minds</title>
+  <style>
+    :root{
+      --sage:#718777;--sage-light:#eaf0e9;--cream:#f8f5ec;--green:#254b38;
+      --gold:#d7b36a;--ink:#29352d;--muted:#66736a;--white:#fff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{background:rgba(248,245,236,.96);position:sticky;top:0;z-index:10;border-bottom:1px solid #dce5dc}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+    .brand{font-weight:900;color:var(--green);font-size:1.35rem;line-height:1.05;text-decoration:none}
+    .brand small{display:block;color:var(--sage);font-size:.68rem;letter-spacing:.08em;margin-top:5px}
+    nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+    nav a{text-decoration:none;font-size:.92rem;font-weight:700;color:var(--green)}
+    nav a:hover{color:var(--sage)}
+    .btn{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:800;border:2px solid var(--green);transition:.2s}
+    .btn:hover{background:var(--sage);border-color:var(--sage);transform:translateY(-1px)}
+    .btn.alt{background:transparent;color:var(--green)}
+    .hero{padding:54px 0 48px;background:linear-gradient(135deg,#f8f5ec 0%,#eaf0e9 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+    .eyebrow{color:var(--sage);font-weight:900;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem}
+    h1{font-size:clamp(2.35rem,5vw,4.4rem);line-height:1.04;color:var(--green);margin:12px 0}
+    h1 span{color:var(--sage)}
+    .hero p{font-size:1.12rem;color:#536257;max-width:560px}
+    .hero-img{width:100%;border-radius:26px;box-shadow:0 18px 45px #344c3820;border:5px solid white}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    section{padding:64px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 32px}
+    .section-head h2{color:var(--green);font-size:clamp(1.8rem,3vw,2.6rem);margin:6px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:white;border:1px solid #e0e7df;border-radius:22px;overflow:hidden;box-shadow:0 8px 26px #344c3810;display:flex;flex-direction:column}
+    .card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eef2e9}
+    .card-content{padding:20px;display:flex;flex-direction:column;flex:1}
+    .tag{display:inline-block;background:var(--sage-light);color:var(--green);font-size:.76rem;font-weight:900;padding:5px 10px;border-radius:999px;align-self:flex-start}
+    .card h3{margin:12px 0 6px;color:var(--green);font-size:1.25rem}
+    .card p{color:var(--muted);font-size:.95rem;margin:0 0 18px}
+    .card .btn{margin-top:auto;text-align:center}
+    .about{background:var(--sage-light)}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:38px;align-items:center}
+    .about-mark{background:var(--green);color:white;border-radius:28px;padding:36px;text-align:center}
+    .about-mark strong{display:block;font-size:3.2rem;line-height:1}
+    .about-mark span{font-weight:800;letter-spacing:.08em}
+    .about h2{font-size:2.2rem;color:var(--green);margin:0 0 12px}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .check{background:#fff;border-radius:14px;padding:12px;font-weight:700;color:var(--green)}
+    .bundle{background:#fff}
+    .bundle-box{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--cream);border:1px solid #e3e8df;border-radius:26px;padding:24px}
+    .bundle-box img{width:100%;border-radius:18px}
+    .bundle-box h2{font-size:2rem;color:var(--green);margin:0 0 10px}
+    .bundle-box ul{padding-left:20px;color:var(--muted)}
+    .note{font-size:.84rem;color:var(--muted)}
+    .contact{background:var(--green);color:white;text-align:center}
+    .contact h2{font-size:2.3rem;margin:0 0 8px}
+    .contact p{color:#e0e9e1;max-width:650px;margin:0 auto 22px}
+    .contact .btn{background:var(--gold);border-color:var(--gold);color:var(--green)}
+    footer{background:#1d3b2d;color:#e8eee8;padding:24px 0;text-align:center;font-size:.9rem}
+    footer p{margin:5px}
+    .placeholder{font-size:.78rem;color:#7a5b1b;background:#fff4d9;border:1px solid #eed89e;padding:10px 12px;border-radius:12px;margin-top:15px}
+    @media(max-width:800px){
+      .hero-grid,.about-grid,.bundle-box{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      nav{gap:12px}nav a{font-size:.82rem}
+    }
+    @media(max-width:540px){
+      .nav{align-items:flex-start;flex-direction:column}
+      nav{width:100%;justify-content:space-between}
+      .cards{grid-template-columns:1fr}
+      section{padding:48px 0}
+      .hero{padding:38px 0}
+      .checks{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">SL Learning Studio<small>GROWING BRIGHTER MINDS</small></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#resources">Resources</a><a href="#about">About</a><a href="#bundle">Bundle</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Printable learning resources · Grades R–3</div>
+        <h1>Little steps.<br><span>Brighter futures.</span></h1>
+        <p>Making learning at home more joyful with practical, child-friendly printable activities for growing minds.</p>
+        <div class="actions">
+          <a class="btn" href="#resources">Explore resources</a>
+          <a class="btn alt" href="#contact">How to order</a>
+        </div>
+      </div>
+      <img class="hero-img" src="assets/brand-banner.webp" alt="SL Learning Studio printable educational resources for Grades R to 3">
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Explore our resources</div>
+        <h2>Learning made fun</h2>
+        <p>Start with our Grade 3 collection. More Foundation Phase resources will be added as they are developed.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="assets/grade-3-english-cover.png" alt="Grade 3 English workbook cover">
+          <div class="card-content">
+            <span class="tag">GRADE 3 · ENGLISH</span>
+            <h3>English Workbook</h3>
+            <p>Reading comprehension, phonics, spelling, language skills and creative writing, with mixed-level practice.</p>
+            <a class="btn order-link" data-product="Grade 3 English Workbook" href="#contact">Enquire to order</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/grade-3-maths-cover.png" alt="Grade 3 Maths workbook cover">
+          <div class="card-content">
+            <span class="tag">GRADE 3 · MATHS</span>
+            <h3>Maths Workbook</h3>
+            <p>Number operations, patterns, fractions, money, time, measurement, shapes and data handling.</p>
+            <a class="btn order-link" data-product="Grade 3 Maths Workbook" href="#contact">Enquire to order</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/grade-3-bundle-cover.png" alt="Grade 3 English and Maths bundle cover">
+          <div class="card-content">
+            <span class="tag">GRADE 3 · VALUE BUNDLE</span>
+            <h3>English + Maths Bundle</h3>
+            <p>Both workbooks together for extra practice, revision and home-learning support.</p>
+            <a class="btn order-link" data-product="Grade 3 English and Maths Bundle" href="#contact">Enquire to order</a>
+          </div>
+        </article>
+      </div>
+      <p class="note" style="text-align:center;margin-top:20px">Digital printable products. No physical books are delivered. Ask us for current prices and availability.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-mark"><strong>SL</strong><span>LEARNING STUDIO</span><p>Growing brighter minds.</p></div>
+      <div>
+        <div class="eyebrow">A little about us</div>
+        <h2>Supporting learning, one page at a time.</h2>
+        <p>SL Learning Studio creates printable educational resources to help parents support their children's learning at home. Our aim is to make practice approachable, encouraging and enjoyable.</p>
+        <div class="checks">
+          <div class="check">✓ Convenient print-at-home activities</div>
+          <div class="check">✓ Child-friendly learning</div>
+          <div class="check">✓ Practice at your child's pace</div>
+          <div class="check">✓ Resources for Grades R–3</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bundle" id="bundle">
+    <div class="wrap bundle-box">
+      <img src="assets/grade-3-bundle-cover.png" alt="Grade 3 English and Maths workbook bundle">
+      <div>
+        <div class="eyebrow">Our first collection</div>
+        <h2>Grade 3 English + Maths</h2>
+        <p>Two printable workbooks designed to give learners opportunities to practise key skills at different levels.</p>
+        <ul>
+          <li>English activities and parent answer guide</li>
+          <li>Maths activities and parent answer guide</li>
+          <li>Progress trackers included</li>
+          <li>Print at home and work at your own pace</li>
+        </ul>
+        <a class="btn order-link" data-product="Grade 3 English and Maths Bundle" href="#contact">Ask about the bundle</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="eyebrow" style="color:#dce9dc">We'd love to hear from you</div>
+      <h2>Ready to make learning brighter?</h2>
+      <p>Parents can contact SL Learning Studio to ask about resources, prices and how to place an order.</p>
+      <a class="btn" id="contact-button" href="mailto:sllearningstudio@gmail.com?subject=SL%20Learning%20Studio%20Enquiry">Contact SL Learning Studio</a>
+      <div class="placeholder">Website setup note: replace the sample email address with your business email, or add your WhatsApp Business number before publishing.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>SL Learning Studio</strong> · Growing brighter minds.</p>
+    <p>Printable educational resources for Grades R–3.</p>
+  </div>
+</footer>
+<script>
+  // Product enquiry buttons currently direct parents to the contact section.
+  // Add a confirmed WhatsApp number or business email before publishing.
+  document.querySelectorAll(".order-link").forEach(link => {
+    link.addEventListener("click", () => {
+      const product = link.dataset.product || "a learning resource";
+      const button = document.getElementById("contact-button");
+      button.href = "mailto:sllearningstudio@gmail.com?subject=" +
+        encodeURIComponent("Enquiry about " + product);
+    });
+  });
+</script>
+</body>
+</html>
